@@ -1,1 +1,1 @@
-Text goes here
+Mapbox is a web platform that allows for quick-loading and custom-styled maps of (bigger than usual) data. It accomplishes this with data-driven styling and tiled presentation. This document seeks to provide all of the resources necessary to both maintain and expand the Startup Cartography map.
