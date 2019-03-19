@@ -7,17 +7,19 @@ Point tilesets (learn about tilesets [here](https://docs.mapbox.com/help/glossar
 Command line tools are used to transform CSV data to a tileset. A **.CSV** paired with a **.VRT** is used first to produce a **.GeoJSON** file, which is then used to produce a **.mbtiles** file. That .mbtiles file is finally loaded to **Mapbox studio**, from where it can be referenced by the code that generates the map.
 
 ### CSV & VRT
-To make sure that the data type (e.g. integer or string) is correctly recognized it is necessary to store a .VRT file in the original location of the .CSV with the same filename as the CSV, e.g. ky_city.csv and ky_city.vrt. Learn more about VRT [here](https://www.gdal.org/drv_csv.html). See an example of a VRT file used to create the Kentucky cities [here](https://github.com/infowetrust/startup-nation/blob/master/ky_city.vrt).
+To make sure that the data type (e.g. integer or string) is correctly recognized it is necessary to store a .VRT file in the original location of the .CSV with the same filename as the CSV, e.g. ky_city.csv and ky_city.vrt. Learn more about VRT [here](https://www.gdal.org/drv_csv.html). See examples of VRT files used to display the Kentucky cities [here](https://github.com/infowetrust/startup-nation/blob/master/ky_city.vrt) and Kentucky addresses [here](https://github.com/infowetrust/startup-nation/blob/master/ky_address.vrt).
 
 ### CSV to GeoJSON
-GeoJSON is an open standard format designed for representing simple geographical features, along with their non-spatial attributes. Command line tool **ogr2ogr** is one way to produce a .GeoJSON file. Learn about this command line tool [here](https://www.gdal.org/ogr2ogr.html). The ogr2ogr command used on 1/29/2019 is 
+GeoJSON is an open standard format designed for representing simple geographical features, along with their non-spatial attributes. Command line tool **ogr2ogr** is one way to produce a .GeoJSON file. Learn about this command line tool [here](https://www.gdal.org/ogr2ogr.html). The ogr2ogr commands used on 1/29/2019 are 
 * `ogr2ogr -f GeoJSON ky_city.geojson ky_city.vrt`
+* `ogr2ogr -f GeoJSON ky_address.geojson ky_address.vrt`
  
 Note that `-f` defines the output file format name, which is GeoJSON for us. Also note that it references the VRT file directly, not the CSV. Many more options, which we do not require, are available at the previous link.
 
 ### GeoJSON to mbtiles
-Command line tool **Tippecanoe** is used to produce a .mbtiles file. Learn about this command line tool [here](https://www.mapbox.com/help/large-data-tippecanoe/#convert-geojson-to-vector-tiles). Note that the program is a "tiler" because it makes tiles. Its name is a pun on the "Tippecanoe and Tyler Too" campaign slogan of William Henry Harrison and John Tyler. The Tippecanoe command used on 1/29/2019 is
+Command line tool **Tippecanoe** is used to produce a .mbtiles file. Learn about this command line tool [here](https://www.mapbox.com/help/large-data-tippecanoe/#convert-geojson-to-vector-tiles). Note that the program is a "tiler" because it makes tiles. Its name is a pun on the "Tippecanoe and Tyler Too" campaign slogan of William Henry Harrison and John Tyler. The Tippecanoe commands used on 1/29/2019 are
 * `tippecanoe -o ky_city.mbtiles -z12 -Z3 -pi -r 0 --drop-densest-as-needed ky_city.geojson`
+* `tippecanoe -o ky_address.mbtiles -z15 -Z10 -r 0 --drop-densest-as-needed ky_address.geojson`
  
 It uses the following commands:
 * `-o` output file
